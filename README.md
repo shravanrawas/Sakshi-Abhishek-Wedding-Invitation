@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Sakshi Abhishek Shubh Milan
+
+build an one single page engagement invitation website for Indian couple in proper Indian way with animation form font and sections location and proper colour shades and all it should look cultural and authentic couple name is Sakshi & Abhishek everything should be in center the section one by one make it like proper invitation not like business website
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/38da86fa-ee66-4dae-9ef2-69cde8058fdc).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
