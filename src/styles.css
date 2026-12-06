@@ -1069,3 +1069,39 @@
     scroll-behavior: auto !important;
   }
 }
+
+.music-toggle {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1001;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 72%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--paper) 94%, transparent);
+  padding: 0.65rem 0.95rem;
+  box-shadow: var(--shadow-invite);
+  color: var(--wine);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(0.5rem);
+}
+
+.music-toggle:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.music-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}

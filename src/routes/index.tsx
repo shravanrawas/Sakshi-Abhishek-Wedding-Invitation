@@ -6,7 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight,  Clock3, Flower2, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock3, Flower2, MapPin, Volume2, VolumeX } from "lucide-react";
 
 const VENUE_NAME = "Aashirwad Mangal Karyalay";
 const VENUE_MAP_LINK =
@@ -23,6 +23,7 @@ import ganeshImage from "@/assets/ganesh-photo.png";
 import haldiImage from "@/assets/haldi-photo.jpg";
 import WeddingImage from "@/assets/wedding-couple.png";
 import coupleImage from "@/assets/couple-photo.jpg";
+import weddingMusic from "@/assets/Jashn_E_Bahaara_Instrumental.mp3";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -48,10 +49,52 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [musicStatus, setMusicStatus] = useState<
+    "starting" | "playing" | "paused" | "blocked" | "error"
+  >("starting");
   const [guestName, setGuestName] = useState("");
   const [attendance, setAttendance] = useState("yes");
   const [guestCount, setGuestCount] = useState("1");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.play().then(
+      () => setMusicStatus("playing"),
+      () => setMusicStatus("blocked"),
+    );
+  }, []);
+
+  useEffect(() => {
+    function removeInteractionListeners() {
+      window.removeEventListener("pointerdown", startMusicAfterInteraction);
+      window.removeEventListener("keydown", startMusicAfterInteraction);
+    }
+
+    function startMusicAfterInteraction(event: PointerEvent | KeyboardEvent) {
+      removeInteractionListeners();
+
+      if (event.target instanceof Element && event.target.closest("[data-music-toggle]")) {
+        return;
+      }
+
+      const audio = audioRef.current;
+      if (!audio || !audio.paused) return;
+
+      audio.play().then(
+        () => setMusicStatus("playing"),
+        () => setMusicStatus("blocked"),
+      );
+    }
+
+    window.addEventListener("pointerdown", startMusicAfterInteraction);
+    window.addEventListener("keydown", startMusicAfterInteraction);
+
+    return removeInteractionListeners;
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 0) {
@@ -120,8 +163,62 @@ function Index() {
     setSubmitted(true);
   }
 
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    try {
+      await audio.play();
+    } catch {
+      setMusicStatus("blocked");
+    }
+  }
+
   return (
     <main className="invitation-page">
+      <audio
+        ref={audioRef}
+        src={weddingMusic}
+        autoPlay
+        loop
+        preload="auto"
+        onPlay={() => setMusicStatus("playing")}
+        onPause={() => setMusicStatus("paused")}
+        onError={() => setMusicStatus("error")}
+      />
+      <button
+        type="button"
+        className="music-toggle"
+        data-music-toggle
+        onClick={toggleMusic}
+        aria-label={
+          musicStatus === "playing"
+            ? "Pause background music"
+            : musicStatus === "error"
+              ? "Background music unavailable"
+              : "Play background music"
+        }
+        aria-pressed={musicStatus === "playing"}
+        disabled={musicStatus === "error"}
+      >
+        {musicStatus === "playing" ? (
+          <Volume2 aria-hidden="true" size={18} />
+        ) : (
+          <VolumeX aria-hidden="true" size={18} />
+        )}
+        <span>
+          {musicStatus === "playing"
+            ? "Music on"
+            : musicStatus === "error"
+              ? "Music unavailable"
+              : "Tap for music"}
+        </span>
+      </button>
       <div className="soft-bubbles" aria-hidden="true">
         {Array.from({ length: 18 }).map((_, index) => (
           <span key={index} />
@@ -275,7 +372,6 @@ function Index() {
             </div>
           </section>
 
-          
           <section className="celebration-section" aria-labelledby="celebration-title">
             <SectionHeading
               eyebrow="Save these moments"
