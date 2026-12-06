@@ -168,15 +168,20 @@
     border-color: var(--color-border);
   }
 
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-  }
-
   html {
+    width: 100%;
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--paper);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 
   button,
@@ -187,45 +192,98 @@
 }
 
 .invitation-page {
-  min-height: 100vh;
-  padding: clamp(0.75rem, 3vw, 2.5rem) 0.75rem 2rem;
+  min-height: 100svh;
+  width: 100%;
+  padding: 0;
 }
+
+.soft-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.soft-bubbles span {
+  position: absolute;
+  top: -12vh;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--bubble-color) 78%, #fff);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--bubble-color) 52%, transparent);
+  box-shadow:
+    inset 0 0 0.35rem color-mix(in oklab, #fff 55%, transparent),
+    0 0 0.55rem color-mix(in oklab, var(--bubble-color) 60%, transparent);
+  opacity: 0.85;
+  animation: soft-bubble-fall 24s linear infinite;
+}
+
+.soft-bubbles span:nth-child(4n + 1) {
+  --bubble-color: #b86f00;
+}
+.soft-bubbles span:nth-child(4n + 2) {
+  --bubble-color: #b52e55;
+}
+.soft-bubbles span:nth-child(4n + 3) {
+  --bubble-color: #287b45;
+}
+.soft-bubbles span:nth-child(4n) {
+  --bubble-color: #285f9e;
+}
+
+.soft-bubbles span:nth-child(1) { left: 6%; width: 0.45rem; height: 0.45rem; animation-duration: 28s; animation-delay: -4s; }
+.soft-bubbles span:nth-child(2) { left: 14%; width: 0.7rem; height: 0.7rem; animation-duration: 34s; animation-delay: -18s; }
+.soft-bubbles span:nth-child(3) { left: 23%; width: 0.35rem; height: 0.35rem; animation-duration: 22s; animation-delay: -9s; }
+.soft-bubbles span:nth-child(4) { left: 32%; width: 0.55rem; height: 0.55rem; animation-duration: 30s; animation-delay: -21s; }
+.soft-bubbles span:nth-child(5) { left: 41%; width: 0.4rem; height: 0.4rem; animation-duration: 26s; animation-delay: -7s; }
+.soft-bubbles span:nth-child(6) { left: 49%; width: 0.75rem; height: 0.75rem; animation-duration: 36s; animation-delay: -24s; }
+.soft-bubbles span:nth-child(7) { left: 58%; width: 0.38rem; height: 0.38rem; animation-duration: 23s; animation-delay: -13s; }
+.soft-bubbles span:nth-child(8) { left: 67%; width: 0.62rem; height: 0.62rem; animation-duration: 31s; animation-delay: -16s; }
+.soft-bubbles span:nth-child(9) { left: 74%; width: 0.44rem; height: 0.44rem; animation-duration: 27s; animation-delay: -2s; }
+.soft-bubbles span:nth-child(10) { left: 82%; width: 0.68rem; height: 0.68rem; animation-duration: 33s; animation-delay: -20s; }
+.soft-bubbles span:nth-child(11) { left: 89%; width: 0.36rem; height: 0.36rem; animation-duration: 25s; animation-delay: -11s; }
+.soft-bubbles span:nth-child(12) { left: 95%; width: 0.58rem; height: 0.58rem; animation-duration: 29s; animation-delay: -26s; }
+.soft-bubbles span:nth-child(13) { left: 18%; width: 0.32rem; height: 0.32rem; animation-duration: 21s; animation-delay: -15s; }
+.soft-bubbles span:nth-child(14) { left: 53%; width: 0.48rem; height: 0.48rem; animation-duration: 32s; animation-delay: -29s; }
+.soft-bubbles span:nth-child(15) { left: 37%; width: 0.66rem; height: 0.66rem; animation-duration: 35s; animation-delay: -23s; }
+.soft-bubbles span:nth-child(16) { left: 62%; width: 0.52rem; height: 0.52rem; animation-duration: 28s; animation-delay: -14s; }
+.soft-bubbles span:nth-child(17) { left: 3%; width: 0.39rem; height: 0.39rem; animation-duration: 24s; animation-delay: -6s; }
+.soft-bubbles span:nth-child(18) { left: 98%; width: 0.46rem; height: 0.46rem; animation-duration: 30s; animation-delay: -18s; }
 
 .invitation-paper {
   position: relative;
   isolation: isolate;
-  width: min(100%, 64rem);
-  margin-inline: auto;
-  overflow: hidden;
-  border: 1px solid var(--antique-gold);
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  overflow: visible;
   background: var(--paper);
-  box-shadow: var(--shadow-invite);
-}
-
-.invitation-paper::before {
-  position: absolute;
-  z-index: 3;
-  inset: 0.45rem;
-  border: 1px solid color-mix(in oklab, var(--antique-gold) 55%, transparent);
-  content: "";
-  pointer-events: none;
 }
 
 .invitation-content {
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 .invitation-opening {
-  padding: 2.25rem 1.5rem 1.5rem;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: min(100%, 48rem);
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem 0;
+  translate: -50% 0;
   animation: rise-in 700ms both;
 }
 
 .invitation-hero {
   position: relative;
   display: grid;
-  min-height: 22rem;
-  aspect-ratio: 3 / 2;
+  width: 100%;
+  min-height: 100svh;
   place-items: center;
   overflow: hidden;
   background: var(--wine);
@@ -255,14 +313,41 @@
   top: 57%;
   left: 50%;
   width: min(90%, 40rem);
-  transform: translate(-50%, -50%);
+  /* Use the independent translate property so rise-in (which animates
+     transform) cannot knock the names off horizontal/vertical center. */
+  translate: -50% -50%;
+  text-align: center;
   animation: rise-in 900ms 120ms both;
 }
 
+.ganesh-illustration {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(9rem, 15vw, 12rem);
+  max-height: 20svh;
+  object-fit: contain;
+  translate: -50% -50%;
+}
+
+.hero-copy h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.32em;
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .ampersand {
+  display: inline-block;
   color: var(--saffron);
   font-style: italic;
   font-weight: 400;
+  line-height: 1;
 }
 
 .hero-scroll {
@@ -281,11 +366,126 @@
 }
 
 .welcome-section,
+.scratch-section,
 .event-section,
+.celebration-section,
 .venue-section,
 .rsvp-section {
-  padding: 4.5rem 1.5rem;
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  place-content: center;
+  padding: 4.5rem 1.25rem;
   animation: rise-in 750ms both;
+}
+
+.scratch-section {
+  display: grid;
+  min-height: 100svh;
+  place-content: center;
+  border-bottom: 1px solid color-mix(in oklab, var(--antique-gold) 42%, transparent);
+  padding: 4.5rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 80%, color-mix(in oklab, var(--saffron) 10%, transparent), transparent 44%),
+    var(--paper);
+  animation: rise-in 750ms both;
+}
+
+.scratch-section-copy {
+  max-width: 28rem;
+  margin: 1.1rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.scratch-card-shell {
+  width: min(100%, 27rem);
+  margin: 2rem auto 0;
+}
+
+.scratch-card {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1.75;
+  min-height: 12rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 78%, var(--border));
+  background:
+    radial-gradient(circle at center, color-mix(in oklab, var(--saffron) 18%, var(--paper)), var(--paper));
+  box-shadow: var(--shadow-invite);
+}
+
+.scratch-card::before {
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 45%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.scratch-card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.scratch-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+  animation: scratch-date-reveal 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.scratch-card-label {
+  color: var(--leaf);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.scratch-card-date {
+  margin-top: 0.35rem;
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.scratch-card-caption {
+  margin-top: 0.55rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.scratch-reveal-button {
+  margin-top: 0.85rem;
+  border: 0;
+  border-bottom: 1px solid var(--antique-gold);
+  background: transparent;
+  padding: 0.35rem 0.1rem;
+  color: var(--wine);
+  cursor: pointer;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scratch-reveal-button:hover {
+  color: var(--leaf);
+}
+
+.scratch-reveal-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .welcome-section {
@@ -293,12 +493,245 @@
   padding-bottom: 4rem;
 }
 
+.welcome-inner {
+  display: grid;
+  width: min(100%, 68rem);
+  justify-items: center;
+  gap: 1.75rem;
+}
+
+.welcome-copy {
+  width: min(100%, 34rem);
+}
+
+.welcome-photo-frame {
+  width: min(74vw, 21rem);
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 76%, var(--border));
+  padding: 0.55rem;
+  background: color-mix(in oklab, var(--paper) 82%, white);
+  box-shadow: var(--shadow-invite);
+}
+
+.welcome-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.haldi-feature-section {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  border-top: 1px solid color-mix(in oklab, var(--antique-gold) 42%, transparent);
+  padding: 4.5rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 82% 25%, color-mix(in oklab, var(--saffron) 12%, transparent), transparent 38%),
+    var(--paper);
+}
+
+.haldi-feature-inner {
+  display: grid;
+  width: min(100%, 68rem);
+  justify-items: center;
+  gap: 2rem;
+}
+
+.haldi-photo-frame {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 76%, var(--border));
+  padding: 0.55rem;
+  background: color-mix(in oklab, var(--paper) 82%, white);
+  box-shadow: var(--shadow-invite);
+}
+
+.haldi-feature-photo {
+  display: block;
+  width: auto;
+  max-width: min(76vw, 22rem);
+  max-height: min(54svh, 34rem);
+  object-fit: contain;
+}
+
+.haldi-feature-copy {
+  width: min(100%, 32rem);
+}
+
+.haldi-feature-description {
+  margin: 1.2rem auto 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+
+.haldi-feature-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  color: var(--wine);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haldi-feature-date svg {
+  color: var(--saffron);
+}
+
+.haldi-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--antique-gold);
+  padding-bottom: 0.3rem;
+  color: var(--wine);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.haldi-feature-link:hover {
+  color: var(--leaf);
+}
+
 .event-section {
   border-top: 1px solid color-mix(in oklab, var(--antique-gold) 42%, transparent);
 }
 
-.section-eyebrow,
-.detail-label {
+.event-invitation-copy {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.65;
+}
+
+.celebration-section {
+  gap: 0;
+  border-top: 1px solid color-mix(in oklab, var(--antique-gold) 42%, transparent);
+  background:
+    radial-gradient(ellipse at 12% 18%, color-mix(in oklab, var(--saffron) 9%, transparent), transparent 34%),
+    color-mix(in oklab, var(--background) 48%, var(--paper));
+}
+
+.celebration-cards {
+  display: grid;
+  width: min(100%, 56rem);
+  gap: 1rem;
+  margin: 2rem auto 0;
+}
+
+.celebration-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.15rem;
+  min-height: 12rem;
+  padding: 1.4rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 55%, var(--border));
+  background: color-mix(in oklab, var(--paper) 88%, white);
+  box-shadow: var(--shadow-invite);
+  text-align: left;
+}
+
+.celebration-card-wedding {
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--saffron) 9%, transparent), transparent 55%),
+    color-mix(in oklab, var(--paper) 88%, white);
+}
+
+.celebration-date {
+  display: grid;
+  width: 4.25rem;
+  aspect-ratio: 1;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 65%, transparent);
+  border-radius: 50%;
+  color: var(--wine);
+}
+
+.celebration-date span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.celebration-date span:last-child {
+  margin-top: 0.2rem;
+  color: var(--leaf);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.celebration-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.celebration-kicker {
+  color: var(--leaf);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.celebration-card-title {
+  margin-top: 0.15rem;
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.celebration-description {
+  max-width: 28rem;
+  margin-top: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.celebration-time {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  color: var(--wine);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.celebration-time svg {
+  color: var(--saffron);
+}
+
+.celebration-flower {
+  position: absolute;
+  right: -0.65rem;
+  bottom: -0.7rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  color: color-mix(in oklab, var(--saffron) 22%, transparent);
+  stroke-width: 0.8;
+}
+
+.section-eyebrow {
   color: var(--leaf);
   font-size: 0.68rem;
   font-weight: 600;
@@ -321,45 +754,47 @@
   background-color: var(--antique-gold);
 }
 
-.event-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
-  margin: 2.5rem auto 0;
-}
-
-.event-detail {
-  display: grid;
-  justify-items: center;
-  gap: 0.45rem;
-}
-
-.detail-label {
-  margin-top: 0.25rem;
-}
-
-.detail-value {
-  color: var(--wine);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
-.detail-note {
-  color: var(--muted-foreground);
-  font-size: 0.8rem;
-}
-
-.detail-rule {
-  width: 3rem;
-  height: 1px;
-  background: var(--antique-gold);
-}
-
 .venue-section {
   border-top: 1px solid color-mix(in oklab, var(--antique-gold) 42%, transparent);
   background: color-mix(in oklab, var(--background) 48%, var(--paper));
+}
+
+.venue-card {
+  width: min(100%, 42rem);
+  margin: 2rem auto 0;
+}
+
+.venue-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: 1.35rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--antique-gold) 70%, var(--border));
+  background: color-mix(in oklab, var(--paper) 82%, var(--background));
+}
+
+.venue-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.venue-map-button {
+  width: min(100%, 18rem);
+  min-height: 3rem;
+  margin-top: 1.35rem;
+  border-radius: 2px;
+  background: var(--wine);
+  color: var(--primary-foreground);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.venue-map-button:hover {
+  background: color-mix(in oklab, var(--wine) 88%, black);
 }
 
 .rsvp-section {
@@ -458,7 +893,7 @@
 }
 
 .invitation-footer {
-  padding: 1rem 1.5rem 3rem;
+  padding: 2.5rem 1.25rem max(3rem, env(safe-area-inset-bottom));
 }
 
 .footer-rule {
@@ -490,46 +925,102 @@
   }
 }
 
+@keyframes scratch-date-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.7rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-bubble-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) scale(0.82);
+  }
+  35% {
+    transform: translate3d(0.8rem, 38vh, 0) scale(1);
+  }
+  70% {
+    transform: translate3d(-0.7rem, 82vh, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(0.45rem, 112vh, 0) scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soft-bubbles {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   .invitation-opening {
-    padding-top: 3rem;
-    padding-bottom: 2rem;
+    padding-top: max(2.25rem, env(safe-area-inset-top));
   }
 
   .invitation-hero {
-    min-height: 30rem;
+    min-height: 100svh;
   }
 
   .welcome-section,
+  .scratch-section,
   .event-section,
+  .celebration-section,
   .venue-section,
   .rsvp-section {
     padding: 5.5rem 2.5rem;
   }
 
-  .event-details {
-    flex-direction: row;
-    justify-content: center;
-    gap: 3rem;
+}
+
+@media (min-width: 760px) {
+  .celebration-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .detail-rule {
-    width: 1px;
-    height: 5.5rem;
+  .welcome-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .welcome-photo-frame {
+    width: min(100%, 22rem);
+  }
+
+  .haldi-feature-inner {
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .haldi-feature-photo {
+    max-width: min(40vw, 25rem);
+    max-height: min(76svh, 42rem);
+  }
+
+  .haldi-feature-copy {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .toran-illustration {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .ganesh-illustration {
+    top: 30%;
+    width: min(9rem, 20svh);
   }
 }
 
 @media (max-width: 420px) {
-  .invitation-page {
-    padding-inline: 0.35rem;
-  }
-
-  .invitation-paper::before {
-    inset: 0.3rem;
-  }
-
   .invitation-opening {
-    padding: 1.75rem 1rem 1.25rem;
+    padding-inline: 1rem;
   }
 
   .invitation-opening .tracking-\[0\.18em\] {
@@ -537,12 +1028,22 @@
     letter-spacing: 0.11em;
   }
 
-  .invitation-hero {
-    min-height: 18rem;
+  .welcome-section,
+  .event-section,
+  .celebration-section,
+  .venue-section,
+  .rsvp-section {
+    min-height: 100svh;
+    padding-inline: 1rem;
+  }
+
+  .venue-map {
+    aspect-ratio: 4 / 3;
   }
 
   .hero-copy {
-    top: 59%;
+    top: 54%;
+    width: min(94%, 40rem);
   }
 
   .hero-copy h1 {
